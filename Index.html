@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronómetro de Estudio de Cinnamoroll</title>
+<link rel="icon" type="image/jpeg" href="icono.jpg" />
+  <!-- Tipografía estilo Brick Sans (fuente pixel/retro condensada) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Enlace a tu archivo CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Nubes decorativas de fondo -->
+  <div class="bg-decorations">
+    <svg class="cloud cloud-1" viewBox="0 0 200 100" fill="none">
+      <path d="M45 80H155C174.33 80 190 64.33 190 45C190 27.1 176.56 12.34 159.22 10.25C152.3 4.02 143.13 0 133 0C115.65 0 100.89 10.74 94.88 26.02C90.6 24.1 85.86 23 80.85 23C63.69 23 49.55 35.81 47.45 52.38C32.02 53.62 20 66.52 20 80H45Z" fill="white"/>
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 200 100" fill="none">
+      <path d="M45 80H155C174.33 80 190 64.33 190 45C190 27.1 176.56 12.34 159.22 10.25C152.3 4.02 143.13 0 133 0C115.65 0 100.89 10.74 94.88 26.02C90.6 24.1 85.86 23 80.85 23C63.69 23 49.55 35.81 47.45 52.38C32.02 53.62 20 66.52 20 80H45Z" fill="white"/>
+    </svg>
+    <span class="star star-1">✦</span>
+    <span class="star star-2">✦</span>
+    <span class="star star-3">★</span>
+    <span class="star star-4">★</span>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <main class="cloud-card">
+
+    <!-- Barra superior: Estado y botón de sonido -->
+    <div class="top-bar">
+      <span id="statusBadge" class="status-badge status-idle">
+        <span class="status-dot"></span>
+        Ready para el study
+      </span>
+      <button id="soundToggleBtn" type="button" class="btn-kawaii sound-btn">
+        <span id="soundIcon">🔔</span>
+        <span id="soundText">Sonido ON</span>
+      </button>
+    </div>
+
+    <!-- Título -->
+    <h1 class="main-title"> Study time  </h1>
+
+    <!-- Cartel romántico que cambia cada 15 minutos -->
+    <div id="romanticBanner" class="romantic-banner">
+      <p id="loveMessageText" class="love-message">
+        Eres la mejor mi princesa, te amo 🖤🖤🖤
+      </p>
+      <div class="banner-footer">
+        <span id="blockIndicator" class="block-indicator">♡ Mensaje cada 15 min</span>
+        <button id="nextQuoteBtn" type="button" class="next-quote-btn">↻ Otro</button>
+      </div>
+    </div>
+
+    <!-- Personaje Cinnamoroll SVG Dinámico -->
+    <div class="character-box">
+      <span class="deco-heart deco-left">♡</span>
+      <span class="deco-heart deco-right">✦</span>
+
+      <svg id="cinnaSvg" class="cinna-svg" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Oreja Izquierda -->
+        <g class="ear-left">
+          <path d="M98 68C75 62 32 76 22 104C14 126 32 142 52 135C73 128 92 104 103 85" fill="#FFFFFF" stroke="#89BCE8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Oreja Derecha -->
+        <g class="ear-right">
+          <path d="M202 68C225 62 268 76 278 104C286 126 268 142 248 135C227 128 208 104 197 85" fill="#FFFFFF" stroke="#89BCE8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Cabeza -->
+        <ellipse cx="150" cy="88" rx="64" ry="50" fill="#FFFFFF" stroke="#89BCE8" stroke-width="4.5"/>
+
+        <!-- Mejillas sonrojadas -->
+        <ellipse cx="108" cy="100" rx="12" ry="7.5" fill="#FFC2DC" opacity="0.85"/>
+        <ellipse cx="192" cy="100" rx="12" ry="7.5" fill="#FFC2DC" opacity="0.85"/>
+
+        <!-- EXPRESIÓN 1: IDLE / LISTO -->
+        <g id="expr-idle">
+          <ellipse cx="118" cy="84" rx="7.5" ry="10.5" fill="#6BA8E5"/>
+          <circle cx="115.5" cy="80" r="2.6" fill="#FFFFFF"/>
+          <ellipse cx="182" cy="84" rx="7.5" ry="10.5" fill="#6BA8E5"/>
+          <circle cx="179.5" cy="80" r="2.6" fill="#FFFFFF"/>
+          <path d="M139 98C139 103 146 104 150 99C154 104 161 103 161 98" stroke="#6BA8E5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- EXPRESIÓN 2: ESTUDIANDO -->
+        <g id="expr-studying" class="hidden">
+          <ellipse cx="118" cy="84" rx="8" ry="11" fill="#5A9AD8"/>
+          <circle cx="115.5" cy="79.5" r="2.8" fill="#FFFFFF"/>
+          <path d="M118 88.5C116.5 87 115 88 115 89.2C115 90.5 118 92 118 92C118 92 121 90.5 121 89.2C121 88 119.5 87 118 88.5Z" fill="#CBE4F9"/>
+          <ellipse cx="182" cy="84" rx="8" ry="11" fill="#5A9AD8"/>
+          <circle cx="179.5" cy="79.5" r="2.8" fill="#FFFFFF"/>
+          <path d="M182 88.5C180.5 87 179 88 179 89.2C179 90.5 182 92 182 92C182 92 185 90.5 185 89.2C185 88 183.5 87 182 88.5Z" fill="#CBE4F9"/>
+          <path d="M141 99C144 105 156 105 159 99" fill="#FFB7D5" stroke="#6BA8E5" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Librito -->
+          <g transform="translate(126, 122)">
+            <path d="M2 6C10 2 20 4 24 8C28 4 38 2 46 6V24C38 20 28 22 24 26C20 22 10 20 2 24V6Z" fill="#CBE4F9" stroke="#5A9AD8" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="24" y1="8" x2="24" y2="26" stroke="#5A9AD8" stroke-width="2.5"/>
+          </g>
+        </g>
+
+        <!-- EXPRESIÓN 3: PAUSADO -->
+        <g id="expr-paused" class="hidden">
+          <rect x="105" y="81" width="22" height="7.5" rx="3.75" transform="rotate(-14 116 84.75)" fill="#7AB5E8"/>
+          <circle cx="110" cy="83.5" r="1.4" fill="#FFFFFF"/>
+          <rect x="173" y="81" width="22" height="7.5" rx="3.75" transform="rotate(14 184 84.75)" fill="#7AB5E8"/>
+          <circle cx="190" cy="83.5" r="1.4" fill="#FFFFFF"/>
+          <path d="M139 98C139 103 146 104 150 99C154 104 161 103 161 98" stroke="#7AB5E8" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="208" y="54" fill="#7AB5E8" font-size="15" font-weight="900">z</text>
+          <text x="220" y="42" fill="#98C5EB" font-size="19" font-weight="900">Z</text>
+        </g>
+
+        <!-- EXPRESIÓN 4: TERMINADO -->
+        <g id="expr-finished" class="hidden">
+          <path d="M108 76L124 84L108 92" stroke="#7AB5E8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M192 76L176 84L192 92" stroke="#7AB5E8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M138 98C138 104 146 105 150 99C154 105 162 104 162 98" stroke="#7AB5E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="82" y="52" fill="#FF8EC0" font-size="18">♥</text>
+          <text x="206" y="52" fill="#FF8EC0" font-size="18">♥</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Display del Cronómetro -->
+    <div class="timer-box">
+      <div id="timerDisplay" class="timer-display">01:00:00</div>
+      <div class="timer-labels">
+        <span>Horas</span>
+        <span>Minutos</span>
+        <span>Segundos</span>
+      </div>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+
+    <!-- Botones de selección rápida (25m a 5h) -->
+    <div class="presets-section">
+      <p class="presets-title">Elige tu meta de estudio (máx. 5 horas):</p>
+      <div class="presets-grid">
+        <button type="button" data-seconds="1500" class="preset-btn btn-kawaii">25m</button>
+        <button type="button" data-seconds="3600" class="preset-btn preset-active btn-kawaii">1h</button>
+        <button type="button" data-seconds="7200" class="preset-btn btn-kawaii">2h</button>
+        <button type="button" data-seconds="10800" class="preset-btn btn-kawaii">3h</button>
+        <button type="button" data-seconds="18000" class="preset-btn btn-kawaii">5h</button>
+      </div>
+
+      <!-- Tiempo personalizado -->
+      <div class="custom-time-row">
+        <span>Personalizar:</span>
+        <input id="customHours" type="number" min="0" max="5" value="1" aria-label="Horas" />
+        <span>h</span>
+        <input id="customMinutes" type="number" min="0" max="59" value="0" aria-label="Minutos" />
+        <span>min</span>
+        <button id="applyCustomBtn" type="button" class="btn-kawaii apply-btn">Fijar</button>
+      </div>
+    </div>
+
+    <!-- Botones principales de control -->
+    <div class="controls-grid">
+      <button id="startBtn" type="button" class="btn-kawaii ctrl-btn btn-start">▶ Iniciar</button>
+      <button id="pauseBtn" type="button" disabled class="btn-kawaii ctrl-btn btn-pause">⏸ Pausar</button>
+      <button id="resetBtn" type="button" class="btn-kawaii ctrl-btn btn-reset">↺ Reiniciar</button>
+    </div>
+
+  </main>
+
+  <!-- Enlace a tu archivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
